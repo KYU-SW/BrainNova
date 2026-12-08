@@ -1,0 +1,19 @@
+﻿# Python 3.11.7
+# CUDA 12.8
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+joblib==1.6.0
+matplotlib==3.11.2
+nibabel==5.5.0
+nnunetv2==2.8.1
+numpy==2.2.6
+openpyxl==3.1.5
+pandas==2.3.3
+panoptica==2.1.7
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.17.1
+simpleitk==2.5.8
+torch==2.11.0+cu128
+torchvision==0.26.0
+tqdm==4.70.1

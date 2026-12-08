@@ -1,0 +1,15 @@
+﻿# Python 3.11.7
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+joblib==1.6.0
+matplotlib==3.11.2
+nibabel==5.4.2
+nnunet==1.7.1
+numpy==1.26.4
+pandas==3.0.6
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.17.1
+simpleitk==2.5.8
+torch==2.11.0+cpu
+tqdm==4.70.1

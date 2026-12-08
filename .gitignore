@@ -1,0 +1,83 @@
+
+# ===== BrainNova exclusions =====
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv*/
+venv/
+env/
+
+# Previous versions and backups
+old/
+Old/
+OLD/
+backup/
+archive/
+*_old.*
+*_backup*.py
+*.bak
+
+# Required UI dependency exceptions
+!ui/main_ui04_backup.py
+!ui/main_ui07_backup.py
+
+# Medical datasets
+data/
+dataset/
+datasets/
+raw_data/
+derivatives/
+phenotype/
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.nrrd
+*.mha
+*.mhd
+*.npy
+*.npz
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.joblib
+*.model
+*.onnx
+*.safetensors
+
+# Research outputs
+outputs/
+ISLES24_outputs*/
+*.log
+*.tmp
+
+# Compressed files
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# OS and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
+
+# ===== End BrainNova exclusions =====
+
+!ui/main_ui07_v3_backup.py
+
+!ui/main_ui07_v3_backup.py
