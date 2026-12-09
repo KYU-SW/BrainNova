@@ -1,6 +1,6 @@
 ﻿# BrainNova
 
-**VIABRAIN | Konyang University | Medical IT Engineering**
+VIABRAIN
 
 CTA·CTP 기반 허혈성 뇌졸중 병변 예측 및 재관류 시간 조건에 따른
 공간적 위험 변화 분석 연구 프로젝트
