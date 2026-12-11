@@ -262,7 +262,7 @@ BrainNova는 웹 서비스가 아닌 Windows 기반 데스크톱 연구용 프�
 
 | 60분 조건 | 420분 조건 |
 |---|---|
-| ![60분 UI](docs/readme_assets/ui_fixed_60min.png) | ![420분 UI](docs/readme_assets/ui_fixed_420min.png) |
+| ![60분 UI](docs/readme_assets/ui_fixed_-60min.png) | ![420분 UI](docs/readme_assets/ui_fixed_+30min.png) |
 
 *실제 기존 UI 실행 캡처입니다. 최신 상대 시간 UI 전체 화면을 재현한 이미지가 아닙니다.*
 
