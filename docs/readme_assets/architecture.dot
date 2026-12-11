@@ -1,0 +1,26 @@
+digraph BrainNova {
+ graph [rankdir=TB, bgcolor="#ffffff", pad="0.25", nodesep="0.28", ranksep="0.48", fontname="Noto Sans CJK KR", label="BrainNova | System Architecture", labelloc=t, fontsize=23, fontcolor="#142f46", splines=ortho];
+ node [shape=box, style="rounded,filled", fontname="Noto Sans CJK KR", fontsize=12, color="#c2d3df", fillcolor="#f1f7fb", fontcolor="#15374c", margin="0.18,0.11"];
+ edge [color="#64849b", arrowsize=0.75, penwidth=1.2];
+ subgraph cluster_input {label="01  입력 데이터 · ISLES’24"; style="rounded,filled"; color="#c2d3df"; fillcolor="#f8fbfd"; fontname="Noto Sans CJK KR"; fontsize=14;
+ {rank=same; ct [label="초기 의료영상\nNCCT · CTA · CTP · LVO"]; clin [label="임상 정보\nNIHSS · 기록 시간"]; label [label="추적 병변 마스크\n학습·평가 전용", fillcolor="#fff3e1",color="#dfbd85"];}
+ }
+ subgraph cluster_pre {label="02  전처리 및 공간 검증"; style="rounded,filled"; color="#c2d3df"; fillcolor="#f8fbfd"; fontname="Noto Sans CJK KR"; fontsize=14;
+ {rank=same; grid [label="NCCT 기준 격자 검사\nShape · Spacing · Affine"]; mask [label="HD-CTBET 뇌 마스크\n4D CTP 관측 영역"]; perf [label="유효 관류 특징\nCBF · CBV · MTT · Tmax"];}
+ norm [label="Train 통계 고정 · 입력 특징 구성", fillcolor="#e5f0f8"];
+ grid->norm; mask->norm; perf->norm;
+ }
+ subgraph cluster_model {label="03  모델 개발 및 독립 평가"; style="rounded,filled"; color="#c2d3df"; fillcolor="#f8fbfd"; fontname="Noto Sans CJK KR"; fontsize=14;
+ back [label="3D Residual U-Net\nFROZEN_V31",fillcolor="#dcebf5"];
+ {rank=same; image [label="IMAGE_HEAD\n15개 특징"]; time [label="TIME_HEAD\n18개 특징 · 시간 상호작용",fillcolor="#d9f0ed",color="#70aaa4"];}
+ eval [label="Outer 15 / Holdout 18\nAUROC · Dice · AP · Brier",fillcolor="#fff3e1",color="#dfbd85"];
+ back->image;back->time;image->eval;time->eval;back->eval;
+ }
+ subgraph cluster_analysis {label="04  동결 모델 기반 탐색 분석"; style="rounded,filled"; color="#9abfba"; fillcolor="#f3faf9"; fontname="Noto Sans CJK KR"; fontsize=14;
+ map [label="시간 조건별 위험 지도\n고정 시간 / 기록 시간 대비 변화",fillcolor="#d9f0ed",color="#70aaa4"];
+ {rank=same; roi [label="Atlas ROI\n평균 점수 · 시간 민감도"]; overlap [label="위험 영역 변화\n유지 · 제외 · 추가 / 관류 중첩"];}
+ map->roi;map->overlap;
+ }
+ ui [label="05  VIABRAIN / BrainNova Desktop UI\n2D 3평면 · 3D · 시간 슬라이더 · ROI 표/그래프",fillcolor="#154663",fontcolor="white",color="#154663",fontsize=14];
+ ct->grid; ct->mask; ct->perf; clin->norm; norm->back; norm->image; norm->time; label->back [style=dashed,color="#c18a38"]; label->eval [style=dashed,color="#c18a38"]; time->map [color="#32857e",penwidth=2]; roi->ui; overlap->ui; eval->ui [style=dashed,color="#c18a38"];
+}
